@@ -1,3 +1,5 @@
+> **Development has moved to [GitLab](https://gitlab.com/cgps/tools/genomepuzzle).** Please use GitLab for current code, issues, merge requests and contributions. [Documentation](https://genomepuzzle-cb324b.gitlab.io/). This GitHub copy is retained for existing links and historical references.
+
 # genomepuzzle
 
 `genomepuzzle` generates microbial genomics training datasets for short-read assembly, hybrid assembly, contamination exercises, typing exercises, and outbreak reconstruction.
