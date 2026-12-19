@@ -2,6 +2,7 @@ import pytest
 
 typer = pytest.importorskip("typer")
 from typer.testing import CliRunner
+from rich.text import Text
 
 from genomepuzzle.main import app
 
@@ -27,8 +28,10 @@ def test_hybrid_help_mentions_mode():
 def test_long_qc_help_mentions_sample_sheet():
     result = runner.invoke(app, ["long", "qc", "--help"])
     assert result.exit_code == 0
-    assert "sample-sheet" in result.stdout
-    assert "output-csv" in result.stdout
+    # Rich can insert ANSI styling within hyphenated option names in CI.
+    help_text = Text.from_ansi(result.stdout).plain
+    assert "--sample-sheet" in help_text
+    assert "--output-csv" in help_text
 
 
 def test_long_report_help_mentions_manifest():
