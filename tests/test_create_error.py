@@ -60,7 +60,9 @@ def test_truncate_fastq_longer_than_sequence():
     os.remove(output_fastq)
 
 
-def test_contamination():
+def test_contamination(tmp_path, monkeypatch):
+    # Cleanup removes README.md and other files from the output directory.
+    monkeypatch.chdir(tmp_path)
     input_r1 = "test_input_r1.fastq"
     input_r2 = "test_input_r2.fastq"
     output_r1 = "test_output_r1.fastq"
@@ -96,12 +98,8 @@ def test_contamination():
         percentage,
         random_seed=42,
     )
-    # delete the dummy files
-    os.remove(input_r1)
-    os.remove(input_r2)
-    os.remove(contaminant_assembly)
-    os.remove(output_r1)
-    os.remove(output_r2)
+    assert (tmp_path / output_r1).is_file()
+    assert (tmp_path / output_r2).is_file()
 
 
 def test_write_sample_sheet():
